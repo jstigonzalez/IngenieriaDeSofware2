@@ -12,7 +12,7 @@ import co.edu.poli.Pasaporte.model.Pasaporte;
 import co.edu.poli.Pasaporte.Repositorio.Pais_DAO;
 import co.edu.poli.Pasaporte.Repositorio.Pasaporte_DAO;
 import co.edu.poli.Pasaporte.Repositorio.Titular_DAO;
-import co.edu.poli.Pasaporte.Repositorio.ConexionDB;
+import co.edu.poli.Pasaporte.Servicios.ConexionDB;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

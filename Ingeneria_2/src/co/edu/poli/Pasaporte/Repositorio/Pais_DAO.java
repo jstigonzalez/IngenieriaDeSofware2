@@ -3,6 +3,7 @@ package co.edu.poli.Pasaporte.Repositorio;
 import java.sql.*;
 import java.util.ArrayList;
 
+import co.edu.poli.Pasaporte.Servicios.ConexionDB; // ✅ Importa la conexión Singleton
 import co.edu.poli.Pasaporte.model.Pais;
 
 public class Pais_DAO implements Crud<Pais> {
@@ -11,10 +12,12 @@ public class Pais_DAO implements Crud<Pais> {
 
     public Pais_DAO() {
         try {
-            this.con = ConexionDB.getConnection(); // ✅ abre la conexión
+            // ✅ Usar Singleton
+            this.con = ConexionDB.getInstancia().getConexion();
+            System.out.println("✅ Conexión lista en Pais_DAO");
         } catch (SQLException e) {
             e.printStackTrace();
-            throw new RuntimeException("Error al conectar con la base de datos", e);
+            throw new RuntimeException("❌ Error al conectar con la base de datos", e);
         }
     }
 
@@ -28,7 +31,7 @@ public class Pais_DAO implements Crud<Pais> {
             stmt.executeUpdate();
             System.out.println("✅ País insertado/actualizado: " + obj);
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("❌ Error creando/actualizando país: " + e.getMessage());
         }
     }
 
@@ -42,7 +45,7 @@ public class Pais_DAO implements Crud<Pais> {
                 return new Pais(rs.getString("codigo"), rs.getString("nombre"), new ArrayList<>());
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("❌ Error leyendo país: " + e.getMessage());
         }
         return null;
     }
@@ -56,7 +59,7 @@ public class Pais_DAO implements Crud<Pais> {
             stmt.executeUpdate();
             System.out.println("✅ País actualizado: " + obj);
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("❌ Error actualizando país: " + e.getMessage());
         }
     }
 
@@ -68,7 +71,7 @@ public class Pais_DAO implements Crud<Pais> {
             stmt.executeUpdate();
             System.out.println("✅ País eliminado con código: " + id);
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("❌ Error eliminando país: " + e.getMessage());
         }
     }
 }
